@@ -1,0 +1,2 @@
+obj\Release\net8.0/Timescope.cs \
+obj\Release\net8.0/TimescopeGrpc.cs: ../../proto/timescope.proto

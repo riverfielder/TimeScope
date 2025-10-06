@@ -1,0 +1,12 @@
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\obj\Release\net8.0\TimeScope.Core.csproj.AssemblyReference.cache
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\obj\Release\net8.0\TimeScope.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\obj\Release\net8.0\TimeScope.Core.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\obj\Release\net8.0\TimeScope.Core.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\obj\Release\net8.0\TimeScope.Core.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\bin\Release\net8.0\TimeScope.Core.deps.json
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\bin\Release\net8.0\TimeScope.Core.dll
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\bin\Release\net8.0\TimeScope.Core.pdb
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\obj\Release\net8.0\TimeScope.Core.dll
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\obj\Release\net8.0\refint\TimeScope.Core.dll
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\obj\Release\net8.0\TimeScope.Core.pdb
+C:\Users\ASUS\Desktop\myapp\src\TimeScope.Core\obj\Release\net8.0\ref\TimeScope.Core.dll

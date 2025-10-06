@@ -1,0 +1,92 @@
+<Page
+    x:Class="TimeScope.UI.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:TimeScope.UI.ViewModels"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Page.DataContext>
+        <vm:HomeViewModel/>
+    </Page.DataContext>
+
+    <Grid x:Name="RootPage" Padding="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,0,0,24">
+            <TextBlock Text="根目录管理" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center"/>
+            <Button Content="➕ 添加目录" Command="{Binding AddRootCommand}" Style="{StaticResource AccentButtonStyle}"/>
+            <Button Content="🔄 刷新" Command="{Binding LoadRootsCommand}"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="8">
+                <!-- 错误提示 -->
+                <Border Background="{ThemeResource SystemFillColorCriticalBrush}" 
+                        Padding="12" CornerRadius="8"
+                        Visibility="{Binding ErrorMessage, Converter={StaticResource NullToCollapsedConverter}}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="⚠️" FontSize="16"/>
+                        <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" Foreground="White"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 加载指示器 -->
+                <ProgressRing IsActive="{Binding IsLoading}" Width="40" Height="40" 
+                             Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                <!-- 根目录列表 -->
+                <ItemsRepeater ItemsSource="{Binding Roots}">
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RootItemViewModel">
+                            <Border BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                   Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                   BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{x:Bind Path}" FontWeight="SemiBold" FontSize="16"/>
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <TextBlock Opacity="0.6" FontSize="12">
+                                                <Run Text="创建于:"/>
+                                                <Run Text="{x:Bind CreatedAt}"/>
+                                            </TextBlock>
+                                            <TextBlock FontSize="12" Visibility="{x:Bind VssEnabled}">
+                                                <Run Text="🛡️ VSS已启用"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" 
+                                                  FontSize="12" 
+                                                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <Button Content="📸 创建快照" 
+                                               Command="{Binding DataContext.CreateSnapshotCommand, ElementName=RootPage}"
+                                               CommandParameter="{x:Bind}"/>
+                                        <Button Content="📊 查看快照"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+
+                <!-- 空状态提示 -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Margin="0,60,0,0"
+                           Visibility="{Binding Roots.Count, Converter={StaticResource ZeroToVisibleConverter}}">
+                    <TextBlock Text="📁" FontSize="64" HorizontalAlignment="Center" Opacity="0.5"/>
+                    <TextBlock Text="还没有监控的目录" FontSize="20" HorizontalAlignment="Center" Opacity="0.7"/>
+                    <TextBlock Text="点击"添加目录"开始监控文件变更" FontSize="14" HorizontalAlignment="Center" Opacity="0.5"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
+

@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package timescope;
+
+service Roots {
+  rpc AddRoot(AddRootRequest) returns (AddRootReply);
+  rpc ListRoots(ListRootsRequest) returns (ListRootsReply);
+  rpc RemoveRoot(RemoveRootRequest) returns (RemoveRootReply);
+}
+
+service Snapshots {
+  rpc CreateSnapshot(CreateSnapshotRequest) returns (SnapshotInfo);
+  rpc ListSnapshots(ListSnapshotsRequest) returns (ListSnapshotsReply);
+  rpc Diff(DiffRequest) returns (stream DiffEvent);
+}
+
+service Restore {
+  rpc Export(ExportRequest) returns (ExportReply);
+  rpc RestoreInPlace(RestoreRequest) returns (OperationReply);
+}
+
+message AddRootRequest {
+  string path = 1;
+  bool vss_enabled = 2;
+  string include_patterns = 3;
+  string exclude_patterns = 4;
+}
+message AddRootReply { int64 root_id = 1; }
+
+message ListRootsRequest {}
+message ListRootsReply { repeated RootInfo roots = 1; }
+
+message RemoveRootRequest { int64 root_id = 1; }
+message RemoveRootReply { bool ok = 1; }
+
+message CreateSnapshotRequest { int64 root_id = 1; string note = 2; }
+message ListSnapshotsRequest { int64 root_id = 1; }
+
+message SnapshotInfo {
+  int64 snap_id = 1;
+  int64 root_id = 2;
+  string created_at = 3;
+  string method = 4; // vss | live
+  string state = 5;  // complete | partial
+  string note = 6;
+}
+
+message ListSnapshotsReply { repeated SnapshotInfo snapshots = 1; }
+
+message DiffRequest { int64 root_id = 1; int64 a_snap_id = 2; int64 b_snap_id = 3; }
+message DiffEvent {
+  string rel_path = 1;
+  string change_type = 2; // added | deleted | modified | renamed | meta
+  string extra = 3;       // e.g. renamedFrom, meta fields
+}
+
+message ExportRequest { int64 root_id = 1; int64 target_snap_id = 2; repeated string rel_paths = 3; string dest = 4; bool preserve_meta = 5; }
+message ExportReply { bool ok = 1; string message = 2; }
+
+message RestoreRequest { int64 root_id = 1; int64 target_snap_id = 2; repeated string rel_paths = 3; bool create_backup = 4; }
+message OperationReply { bool ok = 1; string message = 2; }
+
+message RootInfo {
+  int64 root_id = 1;
+  string path = 2;
+  string created_at = 3;
+  bool vss_enabled = 4;
+}
+
+

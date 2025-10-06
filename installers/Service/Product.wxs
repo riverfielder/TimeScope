@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="TimeScope Service" 
+           Manufacturer="TimeScope Team" 
+           Version="1.0.0.0" 
+           UpgradeCode="12345678-1234-1234-1234-123456789012">
+    
+    <MajorUpgrade DowngradeErrorMessage="新版本已安装，无需降级" />
+    
+    <MediaTemplate EmbedCab="yes" />
+    
+    <Feature Id="ServiceFeature" Title="TimeScope Service" Level="1">
+      <ComponentRef Id="ServiceExecutable" />
+      <ComponentRef Id="ServiceConfig" />
+      <ComponentRef Id="SchemaFile" />
+    </Feature>
+    
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="TimeScope">
+        <Directory Id="DB_FOLDER" Name="db" />
+        <Directory Id="STORE_FOLDER" Name="store" />
+        
+        <Component Id="ServiceExecutable">
+          <File Id="ServiceExe" Source="..\..\src\TimeScope.Service\bin\Release\net8.0\win-x64\publish\TimeScope.Service.exe" KeyPath="yes" />
+          
+          <ServiceInstall Id="TimeScopeService"
+                         Type="ownProcess"
+                         Name="TimeScope"
+                         DisplayName="TimeScope Service"
+                         Description="TimeScope 文件版本监控与恢复服务"
+                         Start="auto"
+                         Account="LocalSystem"
+                         ErrorControl="normal"
+                         Interactive="no" />
+          
+          <ServiceControl Id="StartService"
+                         Start="install"
+                         Stop="both"
+                         Remove="uninstall"
+                         Name="TimeScope"
+                         Wait="yes" />
+        </Component>
+        
+        <Component Id="ServiceConfig">
+          <File Id="AppSettings" Source="..\..\src\TimeScope.Service\bin\Release\net8.0\win-x64\publish\appsettings.json" />
+        </Component>
+        
+        <Component Id="SchemaFile" Directory="DB_FOLDER">
+          <File Id="SchemaSQL" Source="..\..\db\schema.sql" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    
+    <StandardDirectory Id="ProgramDataFolder">
+      <Directory Id="PROGRAMDATA_FOLDER" Name="TimeScope">
+        <Directory Id="PROGRAMDATA_DB" Name="db" />
+        <Directory Id="PROGRAMDATA_STORE" Name="store" />
+        
+        <Component Id="DataFolders">
+          <CreateFolder Directory="PROGRAMDATA_DB" />
+          <CreateFolder Directory="PROGRAMDATA_STORE" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+  </Package>
+</Wix>
+
